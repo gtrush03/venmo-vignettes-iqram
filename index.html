@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Venmo Vignettes — Guantanamo</title>
+<meta name="description" content="A love letter to Guantanamera on 8th Avenue — the candle-lit Cuban room where Venmo & Braintree friendships were forged.">
+<meta property="og:title" content="Venmo Vignettes — Guantanamo">
+<meta property="og:description" content="A booth in the back, a band three feet away, and a decade of friendships that turned into companies.">
+<meta property="og:image" content="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#1a0e08; --bg1:#2a160d; --bg2:#391f12;
+    --ink0:#f5e6c8; --ink1:#d4c6ab; --ink-mute:#928572;
+    --line:#3b2e25; --line-strong:#5c4f42;
+    --accent:#d4441a; --accent-soft:#64240f; --accent-glow:#d4441a66; --ember:#e86843;
+    --display:'DM Serif Display', 'Canela Text', Georgia, serif;
+    --body:'Inter', system-ui, -apple-system, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg0);color:var(--ink0);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{
+    background:
+      radial-gradient(900px 600px at 18% -10%, #4a2515 0%, transparent 55%),
+      radial-gradient(800px 700px at 92% 12%, #5a1b08 0%, transparent 60%),
+      radial-gradient(600px 500px at 50% 110%, #3b1a08 0%, transparent 60%),
+      var(--bg0);
+    min-height:100vh;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/></svg>");
+    opacity:.06;mix-blend-mode:overlay;
+  }
+  a{color:inherit;text-decoration:none}
+  a:hover{color:var(--ember)}
+  img,svg{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(26,14,8,.55);z-index:50;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink1)}
+  .brand-glyph{width:22px;height:22px}
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+  .nav-links a:hover{color:var(--accent)}
+  @media (max-width:640px){.nav-links{display:none}}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+  .hero{padding:88px 0 60px;position:relative}
+  .hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+  .hero h1{font-family:var(--display);font-weight:400;line-height:.95;font-size:clamp(56px,11vw,148px);letter-spacing:-.02em;color:var(--ink0)}
+  .hero h1 em{font-style:italic;color:var(--ember);display:block;font-size:.78em;margin-top:.05em}
+  .hero .subhead{margin-top:32px;max-width:640px;color:var(--ink1);font-size:clamp(17px,1.4vw,21px);line-height:1.5}
+  .hero .ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;min-height:44px;transition:all .2s ease;cursor:pointer}
+  .btn-primary{background:var(--accent);color:var(--bg0);font-weight:600}
+  .btn-primary:hover{background:var(--ember);color:var(--bg0);transform:translateY(-1px);box-shadow:0 8px 24px var(--accent-glow)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--ink1)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--ember)}
+  .hero-canvas{position:absolute;right:-40px;top:80px;width:min(46vw,520px);aspect-ratio:1/1.1;pointer-events:none;opacity:.95}
+  @media (max-width:900px){.hero-canvas{position:relative;right:0;top:0;width:80%;margin:40px auto 0;opacity:.7}}
+  .candle-divider{display:flex;align-items:center;justify-content:center;gap:18px;padding:40px 0;color:var(--ink-mute)}
+  .candle-divider .line{flex:1;max-width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+  .flame{font-family:var(--display);font-size:14px;color:var(--accent);letter-spacing:.4em}
+  section.composed{padding:80px 0;border-top:1px solid var(--line);position:relative}
+  .composed h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.01em;color:var(--ink0);margin-bottom:32px;font-style:italic}
+  .composed-narrative-quote .body{font-size:clamp(20px,2vw,26px);line-height:1.5;color:var(--ink1);max-width:720px}
+  .composed-narrative-quote .body::first-letter{font-family:var(--display);font-size:4.5em;float:left;line-height:.85;padding:8px 14px 0 0;color:var(--accent);font-style:italic}
+  .composed-manifesto h2{margin-bottom:18px}
+  .vignettes{display:grid;gap:32px;margin-top:32px}
+  .vignette{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:24px 0;border-bottom:1px dashed var(--line)}
+  .vignette:last-child{border-bottom:none}
+  .vignette .n{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.2em}
+  .vignette .v{font-size:18px;color:var(--ink1);line-height:1.55;font-style:italic}
+  .vignette .v.placeholder{color:var(--ink-mute)}
+  .vignette .v.placeholder::before{content:"— ";color:var(--accent)}
+  @media (max-width:640px){.vignette{grid-template-columns:1fr;gap:8px}}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+  @media (max-width:860px){.pillars{grid-template-columns:1fr}}
+  .pillar{padding:32px 28px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+  .pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.4}
+  .pillar h3{font-family:var(--display);font-style:italic;font-size:24px;font-weight:400;margin-bottom:14px;color:var(--ink0)}
+  .pillar p{color:var(--ink1);font-size:15px;line-height:1.6}
+  .pillar .roman{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);margin-bottom:18px;display:block}
+  .spec{max-width:760px;margin-top:32px;border-top:1px solid var(--line)}
+  .spec .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .spec .label{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .spec .value{font-size:17px;color:var(--ink0);font-family:var(--display);font-style:italic}
+  @media (max-width:640px){.spec .row{grid-template-columns:1fr;gap:6px;padding:14px 0}}
+  .map-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--accent-soft);padding-bottom:4px}
+  .map-link:hover{color:var(--ember);border-color:var(--ember)}
+  .map-frame{margin-top:36px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg1);position:relative;aspect-ratio:16/9}
+  .map-frame iframe{width:100%;height:100%;border:0;filter:hue-rotate(-15deg) saturate(.85) brightness(.85)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:32px}
+  .review{padding:32px 28px;border:1px solid var(--line);border-radius:4px;position:relative;background:rgba(45,22,13,.4)}
+  .review::before{content:"\201C";font-family:var(--display);font-size:80px;color:var(--accent);line-height:0;position:absolute;top:32px;left:18px;opacity:.4}
+  .review blockquote{padding-left:30px;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink1)}
+  .review cite{display:block;margin-top:18px;padding-left:30px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-style:normal}
+  .cta-band{text-align:center;padding:120px 24px;background:radial-gradient(800px 400px at 50% 50%,rgba(212,68,26,.18),transparent 70%);border-top:1px solid var(--line)}
+  .cta-band .eyebrow{justify-content:center}
+  .cta-band h2{font-style:italic;font-family:var(--display);font-size:clamp(38px,5vw,68px);margin-bottom:24px;color:var(--ink0)}
+  .cta-band p{max-width:540px;margin:0 auto;color:var(--ink1);font-size:18px;line-height:1.55}
+  footer{padding:60px 0 100px;margin-top:80px;border-top:1px solid var(--line);color:var(--ink-mute);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
+  footer a:hover{color:var(--accent)}
+  .genie-mark{position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999}
+  .genie-mark:hover{color:var(--ember)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  .flicker{animation:flicker 4.5s infinite ease-in-out}
+  @keyframes flicker{
+    0%,100%{opacity:1;filter:brightness(1)}
+    18%{opacity:.92;filter:brightness(.95)}
+    24%{opacity:1;filter:brightness(1.08)}
+    50%{opacity:.96;filter:brightness(.98)}
+    73%{opacity:1;filter:brightness(1.05)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">
+    <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3c-1.5 2-3 3.5-3 6 0 1.7 1.3 3 3 3s3-1.3 3-3c0-2.5-1.5-4-3-6z" fill="#d4441a"/>
+      <ellipse cx="12" cy="9" rx="1.2" ry="2.4" fill="#fff5dc"/>
+      <rect x="10.5" y="13" width="3" height="7" fill="#f5e6c8"/>
+      <rect x="9" y="20" width="6" height="1.5" fill="#928572"/>
+    </svg>
+    Venmo Vignettes
+  </div>
+  <div class="nav-links">
+    <a href="#vignettes">Vignettes</a>
+    <a href="#room">The Room</a>
+    <a href="#location">Location</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">VENMO VIGNETTES · NYC</div>
+  <h1>Guantanamo<em>where it all started.</em></h1>
+  <p class="subhead">A Cuban room on 8th Avenue. A booth in the back. A live band three feet from the table. A decade of friendships that turned into companies — and one mojito that turned into ten.</p>
+  <div class="ctas">
+    <a href="#location" class="btn btn-primary">Get the address &nbsp;→</a>
+    <a href="#reviews" class="btn btn-ghost">Read the reviews</a>
+  </div>
+
+  <svg class="hero-canvas flicker" viewBox="0 0 500 540" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#e86843" stop-opacity=".55"/>
+        <stop offset="40%" stop-color="#d4441a" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#1a0e08" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="flameGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff5dc"/>
+        <stop offset="35%" stop-color="#ffc06b"/>
+        <stop offset="75%" stop-color="#d4441a"/>
+        <stop offset="100%" stop-color="#64240f" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="candleBody" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="#928572"/>
+        <stop offset="50%" stop-color="#fff5dc"/>
+        <stop offset="100%" stop-color="#928572"/>
+      </linearGradient>
+      <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#f5e6c8" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="#f5e6c8" stop-opacity=".55"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="250" cy="220" rx="240" ry="220" fill="url(#glow)"/>
+    <g transform="translate(60,300)">
+      <path d="M0 0 L15 130 Q40 145 65 130 L80 0 Z" fill="url(#glass)" stroke="#5c4f42" stroke-width="1"/>
+      <path d="M3 0 L78 0" stroke="#d4c6ab" stroke-width="1" opacity=".6"/>
+      <ellipse cx="22" cy="6" rx="9" ry="5" fill="#3d6b3a" opacity=".85"/>
+      <ellipse cx="40" cy="3" rx="10" ry="5" fill="#4a7f47" opacity=".9"/>
+      <ellipse cx="60" cy="6" rx="8" ry="4" fill="#3d6b3a" opacity=".85"/>
+      <circle cx="48" cy="14" r="6" fill="#a6b850" opacity=".75"/>
+    </g>
+    <g transform="translate(220,160)">
+      <ellipse cx="30" cy="20" rx="14" ry="32" fill="url(#flameGrad)"/>
+      <ellipse cx="30" cy="28" rx="7" ry="18" fill="#fff5dc" opacity=".9"/>
+      <rect x="29" y="48" width="2" height="6" fill="#1a0e08"/>
+      <rect x="14" y="54" width="32" height="160" fill="url(#candleBody)"/>
+      <ellipse cx="30" cy="54" rx="16" ry="4" fill="#fff5dc"/>
+      <ellipse cx="30" cy="214" rx="16" ry="4" fill="#928572"/>
+      <path d="M14 80 Q12 100 16 120 Q18 130 14 140" stroke="#fff5dc" stroke-width="3" fill="none" opacity=".5"/>
+    </g>
+    <g opacity=".15" transform="translate(0,400)">
+      <rect x="0" y="0" width="500" height="140" fill="#391f12"/>
+      <g stroke="#5c4f42" stroke-width=".5">
+        <line x1="0" y1="20" x2="500" y2="20"/>
+        <line x1="0" y1="40" x2="500" y2="40"/>
+        <line x1="0" y1="60" x2="500" y2="60"/>
+        <line x1="0" y1="80" x2="500" y2="80"/>
+        <line x1="0" y1="100" x2="500" y2="100"/>
+        <line x1="0" y1="120" x2="500" y2="120"/>
+      </g>
+    </g>
+    <g transform="translate(370,330)">
+      <path d="M0 0 L15 110 Q35 122 55 110 L70 0 Z" fill="url(#glass)" stroke="#5c4f42" stroke-width="1"/>
+      <path d="M3 0 L68 0" stroke="#d4c6ab" stroke-width="1" opacity=".6"/>
+      <ellipse cx="20" cy="5" rx="8" ry="4" fill="#4a7f47" opacity=".9"/>
+      <ellipse cx="48" cy="3" rx="9" ry="4" fill="#3d6b3a" opacity=".85"/>
+      <rect x="30" y="-25" width="2.5" height="35" fill="#d4441a" transform="rotate(-12,30,-10)"/>
+    </g>
+  </svg>
+</header>
+
+<div class="candle-divider"><span class="line"></span><span class="flame flicker">✦</span><span class="line"></span></div>
+
+<section class="composed composed-narrative-quote" id="story">
+  <div class="eyebrow">i. &nbsp; the toast</div>
+  <h2>The best times were had here.</h2>
+  <p class="body">Some companies are built in garages. Ours was built over mojitos, in a candle-lit room on 8th Avenue, with a live band playing three feet from the table. This is a love letter to that room.</p>
+</section>
+
+<div class="candle-divider"><span class="line"></span><span class="flame flicker">✦</span><span class="line"></span></div>
+
+<section class="composed composed-manifesto" id="vignettes">
+  <div class="eyebrow">ii. &nbsp; the vignettes</div>
+  <h2>Venmo Vignettes.</h2>
+  <p style="max-width:640px;color:var(--ink1);font-size:17px">Specific nights. Specific people. Specific dishes. The kind of stories that only land if you were there — so we left these blanks for the people who were. Send yours.</p>
+  <div class="vignettes">
+    <div class="vignette">
+      <span class="n">№ I</span>
+      <p class="v placeholder">A specific night, a specific person, a specific dish — your story goes here.</p>
+    </div>
+    <div class="vignette">
+      <span class="n">№ II</span>
+      <p class="v placeholder">The night the band played our song. Or the night nobody let us pay. Or the night the booth held seven.</p>
+    </div>
+    <div class="vignette">
+      <span class="n">№ III</span>
+      <p class="v placeholder">The friendship that became a co-founder. The introduction that became a round. The toast that became a tradition.</p>
+    </div>
+  </div>
+</section>
+
+<div class="candle-divider"><span class="line"></span><span class="flame flicker">✦</span><span class="line"></span></div>
+
+<section class="composed composed-three-pillars" id="room">
+  <div class="eyebrow">iii. &nbsp; the room</div>
+  <h2>Why this room, of all rooms.</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="roman">I.</span>
+      <h3>Old Havana, on 8th Ave.</h3>
+      <p>Exposed brick. Candle-lit tables. Cuban folkloric murals. A room that insists you stay for one more round.</p>
+    </div>
+    <div class="pillar">
+      <span class="roman">II.</span>
+      <h3>A live band, every night.</h3>
+      <p>Cuban music nightly. Loud enough to lean in. Loud enough that nobody overhears the idea you're about to pitch.</p>
+    </div>
+    <div class="pillar">
+      <span class="roman">III.</span>
+      <h3>Mojitos, allegedly the best.</h3>
+      <p>Home of the self-declared best mojito in NYC. We will not dispute the claim.</p>
+    </div>
+  </div>
+</section>
+
+<div class="candle-divider"><span class="line"></span><span class="flame flicker">✦</span><span class="line"></span></div>
+
+<section class="composed composed-spec-table" id="location">
+  <div class="eyebrow">iv. &nbsp; location</div>
+  <h2>Find the room.</h2>
+  <div class="spec">
+    <div class="row"><span class="label">Name</span><span class="value">Guantanamera <span style="color:var(--ink-mute);font-style:normal;font-family:var(--mono);font-size:12px">(aka "Guantanamo")</span></span></div>
+    <div class="row"><span class="label">Address</span><span class="value">939 8th Avenue, New York, NY</span></div>
+    <div class="row"><span class="label">Neighborhood</span><span class="value">Midtown / Hell's Kitchen</span></div>
+    <div class="row"><span class="label">Cuisine</span><span class="value">Cuban — casual elegant</span></div>
+    <div class="row"><span class="label">Vibe</span><span class="value">Candle-lit, live music nightly, dancing, loud in the best way</span></div>
+    <div class="row"><span class="label">Reservations</span><span class="value">Recommended for peak evenings</span></div>
+    <div class="row"><span class="label">Dress</span><span class="value">Casual / smart-casual</span></div>
+  </div>
+
+  <a href="https://maps.google.com/?q=Guantanamera+939+8th+Ave+New+York" target="_blank" rel="noopener" class="map-link">Open in Google Maps &nbsp;↗</a>
+
+  <div class="map-frame">
+    <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Guantanamera+939+8th+Avenue+New+York&output=embed"></iframe>
+  </div>
+</section>
+
+<div class="candle-divider"><span class="line"></span><span class="flame flicker">✦</span><span class="line"></span></div>
+
+<section class="composed composed-pull-quote" id="reviews">
+  <div class="eyebrow">v. &nbsp; the reviews</div>
+  <h2>What everyone else says.</h2>
+  <div class="reviews">
+    <div class="review">
+      <blockquote>Old Havana décor, live Cuban music nightly, bright energy and friendly service.</blockquote>
+      <cite>— OpenTable summary</cite>
+    </div>
+    <div class="review">
+      <blockquote>Lively, romantic spot — date night, Old Havana vibe, candle-lit tables and live Cuban music.</blockquote>
+      <cite>— OpenTable summary</cite>
+    </div>
+    <div class="review">
+      <blockquote>Festive. Loud. Dancing. Generous portions. Hearty servings made for sharing.</blockquote>
+      <cite>— Paraphrased from guest reviews</cite>
+    </div>
+  </div>
+  <p style="margin-top:32px;color:var(--ink-mute);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase">Pull-quotes summarised from OpenTable. Want a live Google/Yelp embed? Ping back.</p>
+</section>
+
+<section class="cta-band" id="toast">
+  <div class="eyebrow">vi. &nbsp; the toast</div>
+  <h2>Pull up a chair.</h2>
+  <p>If you see us in the back booth, come say hi. The next round is on Venmo.</p>
+</section>
+
+<footer>
+  <div class="row">
+    <span>Made for @iqram · 2026</span>
+    <span>Venmo Vignettes — a love letter, not an advertisement.</span>
+  </div>
+  <p style="margin-top:18px;color:var(--ink-mute);text-transform:none;letter-spacing:normal;font-family:var(--body);font-size:13px;max-width:680px;line-height:1.55">
+    Address & atmosphere verified via guantanamerany.com and OpenTable. Personal anecdotes pending founder input — the vignette slots above are placeholders, waiting for the people who were actually there.
+  </p>
+</footer>
+
+</div>
+
+<a class="genie-mark" href="https://jelly-claw.com" target="_blank" rel="noopener">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
